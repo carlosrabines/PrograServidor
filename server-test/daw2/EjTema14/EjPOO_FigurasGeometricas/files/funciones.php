@@ -67,6 +67,8 @@
 
         abstract class Figura implements FiguraGeometrica
         {
+            public function __construct(protected string $color) {}
+
             public function __toString(): string
             {
                 return get_class($this);
@@ -78,8 +80,10 @@
             public function __construct(
                 private float $ancho,
                 private float $alto,
-                private string $color = '#3b82f6'
-            ) {}
+                string $color = '#3b82f6'
+            ) {
+                parent::__construct($color);
+            }
 
             public function __toString(): string {
                 $color_final = color_espanol($this->color);
@@ -117,8 +121,10 @@
             public function __construct(
                 private float $ancho,
                 private float $alto,
-                private string $color = '#3b82f6'
-            ) {}
+                string $color = '#3b82f6'
+            ) {
+                parent::__construct($color);
+            }
 
             public function __toString(): string {
                 $color_final = color_espanol($this->color);
@@ -163,8 +169,10 @@
         {
             public function __construct(
                 private float $radio,
-                private string $color = '#10b981'
-            ) {}
+                string $color = '#10b981'
+            ) {
+                parent::__construct($color);
+            }
 
             public function __toString(): string {
                 $color_final = color_espanol($this->color);
@@ -203,8 +211,10 @@
         {
             public function __construct(
                 private float $lado,
-                private string $color = '#3b82f6'
-            ) {}
+                string $color = '#3b82f6'
+            ) {
+                parent::__construct($color);
+            }
 
             public function __toString(): string {
                 $color_final = color_espanol($this->color);
